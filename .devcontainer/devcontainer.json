@@ -1,0 +1,30 @@
+{
+  "name": "ember",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+
+  // Privileged so the container can use /dev/kvm, network namespaces,
+  // tap devices, nftables, loop devices and cgroups.
+  "privileged": true,
+
+  "features": {
+    "ghcr.io/devcontainers/features/go:1": { "version": "latest" }
+  },
+
+  // Runs once, when the container is first built.
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+
+  // Runs on every start: the /dev/kvm permission does not survive restarts.
+  "postStartCommand": "sudo chmod 666 /dev/kvm || true",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "golang.go",
+        "ms-vscode.cpptools",
+        "zxh404.vscode-proto3"
+      ]
+    }
+  },
+
+  "remoteUser": "vscode"
+}
