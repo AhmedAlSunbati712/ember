@@ -7,7 +7,9 @@
   "privileged": true,
 
   "features": {
-    "ghcr.io/devcontainers/features/go:1": { "version": "latest" }
+    "ghcr.io/devcontainers/features/go:1": { "version": "latest" },
+    "ghcr.io/devcontainers/features/node:1": {},
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
   },
 
   // Runs once, when the container is first built.
